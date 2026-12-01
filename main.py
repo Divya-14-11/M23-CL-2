@@ -47,3 +47,28 @@ model = Sequential()
 model.add(Input(shape = (6,6,1)))
 model.add(Conv2D(4,kernel_size = (3,3),activation = "relu"))
 print(f"after conve2d {model.output_shape}")
+
+# STEP 6
+
+#step 8
+
+uploaded = files.upload()
+filename = list(uploaded.keys())
+
+#step 9
+
+def load_image(filename):
+     img = load_img(filename, target_size = (32,32))
+     img = img_to_array(img)
+     img = img.astype('float32')/255.0
+     img = np.expand_dims(img, axis=0)
+     return img
+
+def run_example():
+     img = load_img(filename)
+     loaded_model = load_model('classifier_keras')
+     result = loaded_model.predict(img)
+     predicted_index = argmax(result[0])
+     rint('predicted class:', class_names[predicted_index].title())
+
+run_example()
